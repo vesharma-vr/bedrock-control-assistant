@@ -1,0 +1,19 @@
+# Local, environment-specific config (copy from config.example.toml)
+config.toml
+.env
+.env.*
+# Never commit credentials
+*.pem
+credentials
+.aws/
+
+# Run traces (may contain prompts/outputs)
+runs/
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/

@@ -1,0 +1,27 @@
+[project]
+name = "control-assistant"
+version = "0.1.0"
+description = "Amazon Bedrock control-status assistant: two-model comparison and a bounded, validated tool call."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.35.0",
+]
+
+[project.scripts]
+control-assistant = "control_assistant.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["control_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

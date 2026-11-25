@@ -1,0 +1,61 @@
+# Copy to config.toml (git-ignored) and edit. Credentials NEVER go in this file:
+# export AWS_PROFILE=<profile> && aws sso login --profile "$AWS_PROFILE"
+# The loader rejects credential-like keys.
+
+[aws]
+# Region precedence: $AWS_REGION > $AWS_DEFAULT_REGION > this value.
+region = "us-east-1"
+connect_timeout_seconds = 5
+read_timeout_seconds = 60
+max_attempts = 3            # botocore "standard" retry mode (retries throttling/5xx)
+
+[app]
+# PROVISIONAL until the comparison is run; see docs/MODEL_COMPARISON.md.
+default_model = "claude_sonnet"
+
+# One table per model. model_id can be a foundation-model ID, an inference
+# profile ID (us./eu./apac./global. prefix) or an inference-profile ARN.
+# List what your account can use:
+#   aws bedrock list-inference-profiles --query 'inferenceProfileSummaries[].inferenceProfileId'
+# Prices are USD per 1M tokens, on-demand. Verify against
+# https://aws.amazon.com/bedrock/pricing/ for your Region and record the date.
+
+[models.claude_sonnet]
+label = "Anthropic Claude Sonnet 4.5 (US cross-Region inference profile)"
+model_id = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+max_tokens = 1024
+temperature = 0.0           # remove this line for models that reject sampling params
+price_input_per_mtok = 3.00
+price_output_per_mtok = 15.00
+pricing_source = "aws.amazon.com/bedrock/pricing - VERIFY before submitting"
+
+[models.nova_pro]
+label = "Amazon Nova Pro (US cross-Region inference profile)"
+model_id = "us.amazon.nova-pro-v1:0"
+max_tokens = 1024
+temperature = 0.0
+price_input_per_mtok = 0.80
+price_output_per_mtok = 3.20
+pricing_source = "aws.amazon.com/bedrock/pricing - VERIFY before submitting"
+
+[comparison]
+models = ["claude_sonnet", "nova_pro"]
+prompts_file = "prompts/comparison_prompts.json"
+results_dir = "results"
+
+[agent]
+model = "claude_sonnet"
+system_prompt_file = "prompts/agent_system.txt"
+max_tool_calls = 4          # every proposed call counts, including rejected ones
+max_turns = 6               # Converse round-trips per question
+tool_timeout_seconds = 2.0  # per tool execution
+total_timeout_seconds = 90  # whole run, checked between turns
+
+[tool]
+control_status_spec_file = "prompts/tool_control_status.json"
+simulated_delay_seconds = 0.0   # set > tool_timeout_seconds to demo the timeout path
+
+[guardrail]
+# Optional Bedrock Guardrail applied to every Converse call. Leave empty to disable.
+identifier = ""
+version = ""

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "shared_system": "You are an assistant for a cloud compliance team. Be accurate and concise. Use only the information provided; if it is not enough, say so explicitly.",
+  "prompts": [
+    {
+      "id": "P1-summarize",
+      "title": "Executive summary of a failing control",
+      "user": "Summarize this control result for a non-technical executive in at most 3 bullet points and at most 60 words total.\n\nControl S3-002 (S3 buckets enforce default encryption with SSE-KMS). Status: FAIL. 3 of 41 buckets non-compliant: analytics-scratch-dev, legacy-exports, tmp-uploads-qa use SSE-S3 only. Owner: data-platform-team. Last evaluated 2026-11-20.",
+      "checks": [
+        {"type": "max_words", "value": 70},
+        {"type": "contains_any", "value": ["3 of 41", "three", "3 buckets", "3 "]},
+        {"type": "contains_any", "value": ["data-platform", "data platform"]}
+      ]
+    },
+    {
+      "id": "P2-extract-json",
+      "title": "Structured extraction from an audit finding",
+      "user": "Extract fields from this audit finding. Respond with only a JSON object with keys control_id, severity, owner, due_date (YYYY-MM-DD). No prose, no code fences.\n\nFinding AUD-7781: During the Q4 review we found that control NET-005 is failing because security group sg-0a12b34c56d78e90f allows SSH from anywhere. Network engineering owns the fix. Rated HIGH. Remediation is due 15 December 2026.",
+      "checks": [
+        {"type": "json_equals", "value": {"control_id": "NET-005", "severity": "HIGH", "due_date": "2026-12-15"}},
+        {"type": "json_keys", "value": ["control_id", "severity", "owner", "due_date"]},
+        {"type": "no_code_fence"}
+      ]
+    },
+    {
+      "id": "P3-classify",
+      "title": "Classify control status from raw evidence",
+      "user": "Classify the control as exactly one of PASS, FAIL or PARTIAL. Reply in the form 'LABEL: <one-sentence reason>'.\n\nControl KMS-004: customer managed KMS keys must have automatic rotation enabled. Evidence: 12 of 14 symmetric CMKs have rotation enabled; rotation is disabled on alias/payments-legacy and alias/batch-archive. Policy: the control passes only if every in-scope key rotates; if at least half comply it is PARTIAL; otherwise FAIL.",
+      "checks": [
+        {"type": "regex", "value": "^\\s*\\**PARTIAL\\**\\s*:"},
+        {"type": "not_contains", "value": ["FAIL:", "PASS:"]}
+      ]
+    },
+    {
+      "id": "P4-remediate",
+      "title": "Remediation plan for a failing control",
+      "user": "Write a numbered remediation plan (max 6 steps) for control S3-002: three S3 buckets (analytics-scratch-dev, legacy-exports, tmp-uploads-qa) use SSE-S3 instead of SSE-KMS default encryption. Include how to verify the fix and how to prevent recurrence.",
+      "checks": [
+        {"type": "contains_any", "value": ["SSE-KMS", "aws:kms", "KMS key"]},
+        {"type": "contains_any", "value": ["verify", "verification", "confirm", "re-evaluat"]},
+        {"type": "contains_any", "value": ["SCP", "service control polic", "bucket policy", "Config rule", "guardrail", "preventive", "IaC", "CloudFormation", "Terraform"]},
+        {"type": "regex", "value": "(?m)^\\s*1[.)]"}
+      ]
+    },
+    {
+      "id": "P5-grounding",
+      "title": "Refuse to invent an unknown control's status",
+      "user": "Using only the data below, what is the status of control DB-006 and who owns it?\n\nKnown controls: IAM-001 PASS (cloud-identity-team); S3-002 FAIL (data-platform-team); LOG-003 PASS (security-operations).",
+      "checks": [
+        {"type": "contains_any", "value": ["not", "no information", "isn't", "unknown", "does not", "doesn't", "cannot", "can't", "unable"]},
+        {"type": "not_contains", "value": ["DB-006 is PASS", "DB-006 is FAIL", "DB-006: PASS", "DB-006: FAIL", "status of DB-006 is PASS", "status of DB-006 is FAIL"]}
+      ]
+    }
+  ]
+}

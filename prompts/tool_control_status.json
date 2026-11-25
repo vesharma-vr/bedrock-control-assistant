@@ -1,0 +1,22 @@
+{
+  "toolSpec": {
+    "name": "get_control_status",
+    "description": "Look up the current compliance status of one security control by its ID. Returns status (PASS, FAIL, PARTIAL), owner, last evaluation time and open finding count; optionally the evidence lines. Call once per control. Control IDs are an uppercase prefix (letters/digits, starting with a letter), a hyphen and three digits, e.g. S3-002.",
+    "inputSchema": {
+      "json": {
+        "type": "object",
+        "properties": {
+          "control_id": {
+            "type": "string",
+            "description": "Control identifier, exactly as written, uppercase: 2-4 letters/digits starting with a letter, '-', 3 digits. Examples: KMS-004, S3-002."
+          },
+          "include_evidence": {
+            "type": "boolean",
+            "description": "Set true to include evidence lines. Defaults to false."
+          }
+        },
+        "required": ["control_id"]
+      }
+    }
+  }
+}

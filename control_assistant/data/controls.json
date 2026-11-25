@@ -1,0 +1,47 @@
+{
+  "IAM-001": {
+    "title": "Root account has MFA enabled and no access keys",
+    "framework_refs": ["CIS AWS 1.5", "NIST 800-53 IA-2(1)"],
+    "status": "PASS",
+    "owner": "cloud-identity-team",
+    "last_evaluated": "2026-11-20T06:00:00Z",
+    "open_findings": 0,
+    "evidence": ["Config rule root-account-mfa-enabled: COMPLIANT in 3/3 accounts", "IAM credential report: root access_key_1_active=false"]
+  },
+  "S3-002": {
+    "title": "S3 buckets enforce default encryption with SSE-KMS",
+    "framework_refs": ["CIS AWS 2.1.1", "NIST 800-53 SC-28"],
+    "status": "FAIL",
+    "owner": "data-platform-team",
+    "last_evaluated": "2026-11-20T06:00:00Z",
+    "open_findings": 3,
+    "evidence": ["Config rule s3-default-encryption-kms: NON_COMPLIANT for 3 of 41 buckets", "Non-compliant: analytics-scratch-dev, legacy-exports, tmp-uploads-qa (SSE-S3 only)"]
+  },
+  "LOG-003": {
+    "title": "CloudTrail is enabled as a multi-Region organization trail",
+    "framework_refs": ["CIS AWS 3.1", "NIST 800-53 AU-2"],
+    "status": "PASS",
+    "owner": "security-operations",
+    "last_evaluated": "2026-11-21T06:00:00Z",
+    "open_findings": 0,
+    "evidence": ["Organization trail org-trail: IsMultiRegionTrail=true, LogFileValidationEnabled=true"]
+  },
+  "KMS-004": {
+    "title": "Customer managed KMS keys have automatic rotation enabled",
+    "framework_refs": ["CIS AWS 3.6", "NIST 800-53 SC-12"],
+    "status": "PARTIAL",
+    "owner": "security-engineering",
+    "last_evaluated": "2026-11-19T06:00:00Z",
+    "open_findings": 2,
+    "evidence": ["12 of 14 symmetric CMKs have rotation enabled", "Rotation disabled: alias/payments-legacy, alias/batch-archive"]
+  },
+  "NET-005": {
+    "title": "No security group allows ingress from 0.0.0.0/0 to port 22",
+    "framework_refs": ["CIS AWS 5.2", "NIST 800-53 SC-7"],
+    "status": "FAIL",
+    "owner": "network-engineering",
+    "last_evaluated": "2026-11-21T06:00:00Z",
+    "open_findings": 1,
+    "evidence": ["Config rule restricted-ssh: NON_COMPLIANT sg-0a12b34c56d78e90f (bastion-legacy) in prod account"]
+  }
+}
