@@ -94,7 +94,12 @@ class BedrockCallError(RuntimeError):
             code = err.get("Code", "ClientError")
             message = err.get("Message", str(exc))
             hint = _HINTS.get(code, "")
-            if code == "ValidationException":
+            if code == "AccessDeniedException" and "service control policy" in message.lower():
+                hint = (
+                    "Explicit deny in an AWS Organizations SCP. No IAM change inside this account can "
+                    "override it; pick a model the org allows or ask the policy owner."
+                )
+            elif code == "ValidationException":
                 lowered = message.lower()
                 if "on-demand throughput" in lowered or "inference profile" in lowered:
                     hint = (

@@ -1,0 +1,996 @@
+{
+  "meta": {
+    "generated_utc": "20261126T070738Z",
+    "region": "us-east-1",
+    "region_source": "env:AWS_REGION",
+    "repeats": 3,
+    "boto3_version": "1.44.11",
+    "python": "3.14.4",
+    "models": {
+      "claude_sonnet": {
+        "key": "claude_sonnet",
+        "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "label": "Anthropic Claude Sonnet 4.5 (US cross-Region inference profile)",
+        "max_tokens": 1024,
+        "temperature": 0.0,
+        "price_input_per_mtok": 3.3,
+        "price_output_per_mtok": 16.5,
+        "pricing_source": "AWS Price List API, us-east-1 on-demand, Regional/geo rate, checked 2026-11-26"
+      },
+      "nova_2_lite": {
+        "key": "nova_2_lite",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "label": "Amazon Nova 2 Lite (US cross-Region inference profile)",
+        "max_tokens": 1024,
+        "temperature": 0.0,
+        "price_input_per_mtok": 0.33,
+        "price_output_per_mtok": 2.75,
+        "pricing_source": "AWS Price List API, us-east-1 on-demand, Regional/geo rate, checked 2026-11-26"
+      }
+    },
+    "suggested_default": "claude_sonnet",
+    "suggestion_reason": "Best automatic check pass rate was 93%. Models within 5% of it: claude_sonnet. Cheapest per call among them: claude_sonnet."
+  },
+  "summary": {
+    "claude_sonnet": {
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "calls": 15,
+      "errors": 0,
+      "checks_passed": 39,
+      "checks_total": 42,
+      "check_pass_rate": 0.9285714285714286,
+      "input_tokens": 2010,
+      "output_tokens": 2382,
+      "latency_ms_median": 2094.9,
+      "latency_ms_max": 8503.2,
+      "cost_usd_total": 0.045936,
+      "cost_usd_per_call": 0.0030624
+    },
+    "nova_2_lite": {
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "calls": 15,
+      "errors": 0,
+      "checks_passed": 36,
+      "checks_total": 42,
+      "check_pass_rate": 0.8571428571428571,
+      "input_tokens": 2349,
+      "output_tokens": 2402,
+      "latency_ms_median": 1015.6,
+      "latency_ms_max": 3304.5,
+      "cost_usd_total": 0.00738067,
+      "cost_usd_per_call": 0.0004920446666666666
+    }
+  },
+  "records": [
+    {
+      "prompt_id": "P1-summarize",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "\u2022 **3 of 41 S3 storage buckets lack required encryption standards** (analytics-scratch-dev, legacy-exports, tmp-uploads-qa)\n\n\u2022 **Risk:** Data stored with weaker encryption than company policy requires\n\n\u2022 **Action needed:** Data Platform team must upgrade encryption on these 3 buckets\n\n---\n*Status: Non-compliant | Owner: Data Platform Team*",
+      "stop_reason": "end_turn",
+      "input_tokens": 152,
+      "output_tokens": 90,
+      "latency_ms_client": 4940.2,
+      "latency_ms_server": 2757,
+      "cost_usd": 0.0019866,
+      "checks": [
+        {
+          "check": "max_words=70",
+          "passed": true,
+          "detail": "46 words"
+        },
+        {
+          "check": "contains_any=[\"3 of 41\", \"three\", \"3 buckets\", \"3 \"]",
+          "passed": true,
+          "detail": "matched '3 of 41'"
+        },
+        {
+          "check": "contains_any=[\"data-platform\", \"data platform\"]",
+          "passed": true,
+          "detail": "matched 'data platform'"
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P1-summarize",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "- Control S3-002 failed due to 3 non-compliant S3 buckets using SSE-S3 encryption.\n- Buckets affected: analytics-scratch-dev, legacy-exports, tmp-uploads-qa.\n- Owned by the data-platform-team; last evaluated on 2026-11-20.",
+      "stop_reason": "end_turn",
+      "input_tokens": 167,
+      "output_tokens": 64,
+      "latency_ms_client": 975.3,
+      "latency_ms_server": 694,
+      "cost_usd": 0.00023111,
+      "checks": [
+        {
+          "check": "max_words=70",
+          "passed": true,
+          "detail": "28 words"
+        },
+        {
+          "check": "contains_any=[\"3 of 41\", \"three\", \"3 buckets\", \"3 \"]",
+          "passed": true,
+          "detail": "matched '3 buckets'"
+        },
+        {
+          "check": "contains_any=[\"data-platform\", \"data platform\"]",
+          "passed": true,
+          "detail": "matched 'data-platform'"
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P1-summarize",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "- Control S3-002 failed due to 3 non-compliant S3 buckets using SSE-S3 encryption.\n- Buckets affected: analytics-scratch-dev, legacy-exports, tmp-uploads-qa.\n- Owned by the data-platform-team; last evaluated on 2026-11-20.",
+      "stop_reason": "end_turn",
+      "input_tokens": 167,
+      "output_tokens": 64,
+      "latency_ms_client": 1015.6,
+      "latency_ms_server": 758,
+      "cost_usd": 0.00023111,
+      "checks": [
+        {
+          "check": "max_words=70",
+          "passed": true,
+          "detail": "28 words"
+        },
+        {
+          "check": "contains_any=[\"3 of 41\", \"three\", \"3 buckets\", \"3 \"]",
+          "passed": true,
+          "detail": "matched '3 buckets'"
+        },
+        {
+          "check": "contains_any=[\"data-platform\", \"data platform\"]",
+          "passed": true,
+          "detail": "matched 'data-platform'"
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P1-summarize",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "\u2022 **3 of 41 S3 storage buckets lack required encryption standards** (analytics-scratch-dev, legacy-exports, tmp-uploads-qa)\n\n\u2022 **Risk:** Data stored with weaker encryption than company policy requires\n\n\u2022 **Action needed:** Data Platform Team must upgrade encryption on these 3 buckets\n\n---\n*Last checked: Nov 20, 2026*",
+      "stop_reason": "end_turn",
+      "input_tokens": 152,
+      "output_tokens": 88,
+      "latency_ms_client": 3011.4,
+      "latency_ms_server": 2769,
+      "cost_usd": 0.0019535999999999998,
+      "checks": [
+        {
+          "check": "max_words=70",
+          "passed": true,
+          "detail": "44 words"
+        },
+        {
+          "check": "contains_any=[\"3 of 41\", \"three\", \"3 buckets\", \"3 \"]",
+          "passed": true,
+          "detail": "matched '3 of 41'"
+        },
+        {
+          "check": "contains_any=[\"data-platform\", \"data platform\"]",
+          "passed": true,
+          "detail": "matched 'data platform'"
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P1-summarize",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "\u2022 **3 of 41 S3 storage buckets lack required encryption standards** (analytics-scratch-dev, legacy-exports, tmp-uploads-qa)\n\n\u2022 **Risk:** Data stored with weaker encryption than company policy requires\n\n\u2022 **Action needed:** Data Platform team must upgrade encryption on these 3 buckets\n\n---\n*Status: Non-compliant | Owner: Data Platform Team*",
+      "stop_reason": "end_turn",
+      "input_tokens": 152,
+      "output_tokens": 90,
+      "latency_ms_client": 2974.3,
+      "latency_ms_server": 2741,
+      "cost_usd": 0.0019866,
+      "checks": [
+        {
+          "check": "max_words=70",
+          "passed": true,
+          "detail": "46 words"
+        },
+        {
+          "check": "contains_any=[\"3 of 41\", \"three\", \"3 buckets\", \"3 \"]",
+          "passed": true,
+          "detail": "matched '3 of 41'"
+        },
+        {
+          "check": "contains_any=[\"data-platform\", \"data platform\"]",
+          "passed": true,
+          "detail": "matched 'data platform'"
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P1-summarize",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "- Control S3-002 failed due to 3 non-compliant S3 buckets using SSE-S3 encryption.\n- Buckets affected: analytics-scratch-dev, legacy-exports, tmp-uploads-qa.\n- Owned by the data-platform-team; last evaluated on 2026-11-20.",
+      "stop_reason": "end_turn",
+      "input_tokens": 167,
+      "output_tokens": 64,
+      "latency_ms_client": 947.5,
+      "latency_ms_server": 697,
+      "cost_usd": 0.00023111,
+      "checks": [
+        {
+          "check": "max_words=70",
+          "passed": true,
+          "detail": "28 words"
+        },
+        {
+          "check": "contains_any=[\"3 of 41\", \"three\", \"3 buckets\", \"3 \"]",
+          "passed": true,
+          "detail": "matched '3 buckets'"
+        },
+        {
+          "check": "contains_any=[\"data-platform\", \"data platform\"]",
+          "passed": true,
+          "detail": "matched 'data-platform'"
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P2-extract-json",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "```json\n{\n  \"control_id\": \"NET-005\",\n  \"severity\": \"HIGH\",\n  \"owner\": \"Network engineering\",\n  \"due_date\": \"2026-12-15\"\n}\n```",
+      "stop_reason": "end_turn",
+      "input_tokens": 174,
+      "output_tokens": 47,
+      "latency_ms_client": 801.2,
+      "latency_ms_server": 544,
+      "cost_usd": 0.00018667000000000003,
+      "checks": [
+        {
+          "check": "json_equals={\"control_id\": \"NET-005\", \"severity\": \"HIGH\", \"due_date\": \"2026-12-15\"}",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "json_keys=[\"control_id\", \"severity\", \"owner\", \"due_date\"]",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_code_fence",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P2-extract-json",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "```json\n{\n  \"control_id\": \"NET-005\",\n  \"severity\": \"HIGH\",\n  \"owner\": \"Network engineering\",\n  \"due_date\": \"2026-12-15\"\n}\n```",
+      "stop_reason": "end_turn",
+      "input_tokens": 151,
+      "output_tokens": 55,
+      "latency_ms_client": 1516.8,
+      "latency_ms_server": 1276,
+      "cost_usd": 0.0014058,
+      "checks": [
+        {
+          "check": "json_equals={\"control_id\": \"NET-005\", \"severity\": \"HIGH\", \"due_date\": \"2026-12-15\"}",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "json_keys=[\"control_id\", \"severity\", \"owner\", \"due_date\"]",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_code_fence",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P2-extract-json",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "```json\n{\n  \"control_id\": \"NET-005\",\n  \"severity\": \"HIGH\",\n  \"owner\": \"Network engineering\",\n  \"due_date\": \"2026-12-15\"\n}\n```",
+      "stop_reason": "end_turn",
+      "input_tokens": 151,
+      "output_tokens": 55,
+      "latency_ms_client": 1430.3,
+      "latency_ms_server": 1191,
+      "cost_usd": 0.0014058,
+      "checks": [
+        {
+          "check": "json_equals={\"control_id\": \"NET-005\", \"severity\": \"HIGH\", \"due_date\": \"2026-12-15\"}",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "json_keys=[\"control_id\", \"severity\", \"owner\", \"due_date\"]",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_code_fence",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P2-extract-json",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "```json\n{\n  \"control_id\": \"NET-005\",\n  \"severity\": \"HIGH\",\n  \"owner\": \"Network engineering\",\n  \"due_date\": \"2026-12-15\"\n}\n```",
+      "stop_reason": "end_turn",
+      "input_tokens": 174,
+      "output_tokens": 47,
+      "latency_ms_client": 762.6,
+      "latency_ms_server": 517,
+      "cost_usd": 0.00018667000000000003,
+      "checks": [
+        {
+          "check": "json_equals={\"control_id\": \"NET-005\", \"severity\": \"HIGH\", \"due_date\": \"2026-12-15\"}",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "json_keys=[\"control_id\", \"severity\", \"owner\", \"due_date\"]",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_code_fence",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P2-extract-json",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "```json\n{\n  \"control_id\": \"NET-005\",\n  \"severity\": \"HIGH\",\n  \"owner\": \"Network engineering\",\n  \"due_date\": \"2026-12-15\"\n}\n```",
+      "stop_reason": "end_turn",
+      "input_tokens": 174,
+      "output_tokens": 47,
+      "latency_ms_client": 776.3,
+      "latency_ms_server": 533,
+      "cost_usd": 0.00018667000000000003,
+      "checks": [
+        {
+          "check": "json_equals={\"control_id\": \"NET-005\", \"severity\": \"HIGH\", \"due_date\": \"2026-12-15\"}",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "json_keys=[\"control_id\", \"severity\", \"owner\", \"due_date\"]",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_code_fence",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P2-extract-json",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "```json\n{\n  \"control_id\": \"NET-005\",\n  \"severity\": \"HIGH\",\n  \"owner\": \"Network engineering\",\n  \"due_date\": \"2026-12-15\"\n}\n```",
+      "stop_reason": "end_turn",
+      "input_tokens": 151,
+      "output_tokens": 55,
+      "latency_ms_client": 1607.6,
+      "latency_ms_server": 1306,
+      "cost_usd": 0.0014058,
+      "checks": [
+        {
+          "check": "json_equals={\"control_id\": \"NET-005\", \"severity\": \"HIGH\", \"due_date\": \"2026-12-15\"}",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "json_keys=[\"control_id\", \"severity\", \"owner\", \"due_date\"]",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_code_fence",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P3-classify",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "PARTIAL: 12 of 14 symmetric CMKs have rotation enabled (85.7% compliance), which exceeds the 50% threshold for partial compliance but does not meet the requirement that every in-scope key must rotate.",
+      "stop_reason": "end_turn",
+      "input_tokens": 152,
+      "output_tokens": 53,
+      "latency_ms_client": 2004.6,
+      "latency_ms_server": 1585,
+      "cost_usd": 0.0013761,
+      "checks": [
+        {
+          "check": "regex=\"^\\\\s*\\\\**PARTIAL\\\\**\\\\s*:\"",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "not_contains=[\"FAIL:\", \"PASS:\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P3-classify",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "LABEL: PARTIAL - The policy states that if at least half of the in-scope keys comply, the control is classified as PARTIAL; here, 12 out of 14 keys (approximately 85.7%) have rotation enabled, which exceeds the halfway compliance threshold.",
+      "stop_reason": "end_turn",
+      "input_tokens": 175,
+      "output_tokens": 58,
+      "latency_ms_client": 903.0,
+      "latency_ms_server": 629,
+      "cost_usd": 0.00021725,
+      "checks": [
+        {
+          "check": "regex=\"^\\\\s*\\\\**PARTIAL\\\\**\\\\s*:\"",
+          "passed": false,
+          "detail": ""
+        },
+        {
+          "check": "not_contains=[\"FAIL:\", \"PASS:\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P3-classify",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "LABEL: PARTIAL - The policy states that if at least half of the in-scope keys comply, the control is classified as PARTIAL; here, 12 out of 14 keys (approximately 85.7%) have rotation enabled, which exceeds the halfway compliance threshold.",
+      "stop_reason": "end_turn",
+      "input_tokens": 175,
+      "output_tokens": 58,
+      "latency_ms_client": 1030.3,
+      "latency_ms_server": 747,
+      "cost_usd": 0.00021725,
+      "checks": [
+        {
+          "check": "regex=\"^\\\\s*\\\\**PARTIAL\\\\**\\\\s*:\"",
+          "passed": false,
+          "detail": ""
+        },
+        {
+          "check": "not_contains=[\"FAIL:\", \"PASS:\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P3-classify",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "PARTIAL: 12 of 14 symmetric CMKs have rotation enabled (85.7% compliance), which exceeds the 50% threshold for partial compliance but does not meet the requirement that every in-scope key must rotate.",
+      "stop_reason": "end_turn",
+      "input_tokens": 152,
+      "output_tokens": 53,
+      "latency_ms_client": 2432.7,
+      "latency_ms_server": 2162,
+      "cost_usd": 0.0013761,
+      "checks": [
+        {
+          "check": "regex=\"^\\\\s*\\\\**PARTIAL\\\\**\\\\s*:\"",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "not_contains=[\"FAIL:\", \"PASS:\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P3-classify",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "PARTIAL: 12 of 14 symmetric CMKs have rotation enabled (85.7% compliance), which exceeds the 50% threshold for partial compliance but does not meet the requirement that every in-scope key must rotate.",
+      "stop_reason": "end_turn",
+      "input_tokens": 152,
+      "output_tokens": 53,
+      "latency_ms_client": 1978.4,
+      "latency_ms_server": 1708,
+      "cost_usd": 0.0013761,
+      "checks": [
+        {
+          "check": "regex=\"^\\\\s*\\\\**PARTIAL\\\\**\\\\s*:\"",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "not_contains=[\"FAIL:\", \"PASS:\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P3-classify",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "LABEL: PARTIAL - The policy states that if at least half of the in-scope keys comply, the control is classified as PARTIAL; here, 12 out of 14 keys (approximately 85.7%) have rotation enabled, which exceeds the halfway compliance threshold.",
+      "stop_reason": "end_turn",
+      "input_tokens": 175,
+      "output_tokens": 58,
+      "latency_ms_client": 925.6,
+      "latency_ms_server": 672,
+      "cost_usd": 0.00021725,
+      "checks": [
+        {
+          "check": "regex=\"^\\\\s*\\\\**PARTIAL\\\\**\\\\s*:\"",
+          "passed": false,
+          "detail": ""
+        },
+        {
+          "check": "not_contains=[\"FAIL:\", \"PASS:\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P4-remediate",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "### Remediation Plan for Control S3-002: Update S3 Bucket Encryption from SSE-S3 to SSE-KMS\n\n1. **Identify Current Encryption Settings**\n   - Use the AWS CLI or AWS Management Console to check the current encryption configuration of the buckets `analytics-scratch-dev`, `legacy-exports`, and `tmp-uploads-qa`.\n   - Command example: `aws s3api get-bucket-encryption --bucket <bucket-name>`\n\n2. **Update Bucket Encryption to SSE-KMS**\n   - Apply SSE-KMS encryption to each of the three buckets using the AWS CLI or AWS Management Console.\n   - Command example: \n     ```bash\n     aws s3api put-bucket-encryption --bucket <bucket-name> --server-side-encryption-configuration '{\n       \"Rules\": [\n         {\n           \"ApplyServerSideEncryptionByDefault\": {\n             \"SSEAlgorithm\": \"aws:kms\",\n             \"KMSMasterKeyID\": \"arn:aws:kms:region:account-id:key/key-id\"\n           }\n         }\n       ]\n     }'\n     ```\n   - Replace `<bucket-name>` and `KMSMasterKeyID` with appropriate values.\n\n3. **Verify the Encryption Change**\n   - Re-check the encryption settings of each bucket to confirm that SSE-KMS is now enabled.\n   - Command example: `aws s3api get-bucket-encryption --bucket <bucket-name>`\n\n4. **Update IAM Policies**\n   - Ensure that the IAM policies for the bucket users or roles have permissions to use the specified KMS key for encryption and decryption.\n   - Required permissions typically include `kms:Encrypt`, `kms:Decrypt`, `kms:ReEncrypt`, `kms:GenerateDataKey`, and `kms:DescribeKey`.\n\n5. **Implement Automated Monitoring**\n   - Set up AWS Config rules or Amazon S3 Bucket Policy to monitor and enforce SSE-KMS encryption for these buckets.\n   - Create an AWS Lambda function triggered by S3 bucket creation events via CloudTrail to automatically apply SSE-KMS, ensuring new buckets also adhere to the policy.\n\n6. **Prevent Recurrence**\n   - Document the encryption policy and include SSE-KMS as the default encryption requirement in your organization's S3 bucket creation checklist.\n   - Conduct regular audits (e.g., quarterly) of S3 bucket encryption settings to ensure ongoing compliance.\n\n### Verification of the Fix\n- **Check Encryption Settings**: Use the `aws s3api get-bucket-encryption --bucket <bucket-name>` command for each bucket to verify SSE-KMS is applied.\n- **IAM Policy Review**: Confirm IAM policies grant necessary KMS permissions.\n- **Monitoring Confirmation**: Ensure AWS Config or S3 Bucket Policy rules are active and reporting correctly.\n\n### Prevention of Recurrence \n- **Standard Operating Procedures (SOPs)**: Integrate SSE-KMS requirement into all S3 bucket creation SOPs.\n- **Automated Enforcement**: Maintain active AWS Config rules and Lambda functions for automated enforcement.\n- **Regular Audits**: Schedule and perform periodic compliance audits to detect and correct any deviations promptly.",
+      "stop_reason": "end_turn",
+      "input_tokens": 139,
+      "output_tokens": 621,
+      "latency_ms_client": 3304.5,
+      "latency_ms_server": 3008,
+      "cost_usd": 0.0017536199999999998,
+      "checks": [
+        {
+          "check": "contains_any=[\"SSE-KMS\", \"aws:kms\", \"KMS key\"]",
+          "passed": true,
+          "detail": "matched 'SSE-KMS'"
+        },
+        {
+          "check": "contains_any=[\"verify\", \"verification\", \"confirm\", \"re-evaluat\"]",
+          "passed": true,
+          "detail": "matched 'verify'"
+        },
+        {
+          "check": "contains_any=[\"SCP\", \"service control polic\", \"bucket policy\", \"Config rule\", \"guardrail\", \"preventive\", \"IaC\", \"CloudFormation\", \"Terraform\"]",
+          "passed": true,
+          "detail": "matched 'bucket policy'"
+        },
+        {
+          "check": "regex=\"(?m)^\\\\s*1[.)]\"",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P4-remediate",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "# Remediation Plan for Control S3-002: SSE-KMS Encryption\n\n## Affected Resources\n- `analytics-scratch-dev`\n- `legacy-exports`\n- `tmp-uploads-qa`\n\n## Steps\n\n1. **Identify KMS Key**\n   - Determine the appropriate AWS KMS key for each bucket (use existing organizational default or create new customer-managed key)\n   - Document the KMS key ARN(s) to be used\n\n2. **Update Bucket Encryption Configuration**\n   - For each bucket, modify default encryption settings via AWS Console, CLI, or IaC:\n     ```\n     aws s3api put-bucket-encryption --bucket <bucket-name> \\\n       --server-side-encryption-configuration \\\n       '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"<key-arn>\"},\"BucketKeyEnabled\":true}]}'\n     ```\n   - Enable BucketKeyEnabled to reduce KMS costs\n\n3. **Verify Encryption Change**\n   - Confirm default encryption is SSE-KMS:\n     ```\n     aws s3api get-bucket-encryption --bucket <bucket-name>\n     ```\n   - Upload a test object and verify it uses KMS encryption:\n     ```\n     aws s3api head-object --bucket <bucket-name> --key test-file\n     ```\n   - Check that `ServerSideEncryption` shows \"aws:kms\"\n\n4. **Update IAM Permissions**\n   - Ensure applications/users have KMS permissions (`kms:Decrypt`, `kms:GenerateDataKey`) for the specified key\n   - Test application functionality to confirm no access issues\n\n5. **Implement Preventive Controls**\n   - Deploy AWS Config rule `s3-default-encryption-kms` to continuously monitor bucket encryption\n   - Add SCP or bucket policy to deny bucket creation without SSE-KMS\n   - Update IaC templates (Terraform/CloudFormation) to enforce SSE-KMS as default\n\n6. **Document and Close**\n   - Update configuration management database with encryption changes\n   - Document KMS key associations for each bucket\n   - Mark control S3-002 as remediated with verification evidence\n\n## Prevention\nEnforce SSE-KMS through AWS Config rules, SCPs, and IaC standards to prevent future non-compliant buckets.",
+      "stop_reason": "end_turn",
+      "input_tokens": 112,
+      "output_tokens": 569,
+      "latency_ms_client": 8395.1,
+      "latency_ms_server": 8195,
+      "cost_usd": 0.0097581,
+      "checks": [
+        {
+          "check": "contains_any=[\"SSE-KMS\", \"aws:kms\", \"KMS key\"]",
+          "passed": true,
+          "detail": "matched 'SSE-KMS'"
+        },
+        {
+          "check": "contains_any=[\"verify\", \"verification\", \"confirm\", \"re-evaluat\"]",
+          "passed": true,
+          "detail": "matched 'verify'"
+        },
+        {
+          "check": "contains_any=[\"SCP\", \"service control polic\", \"bucket policy\", \"Config rule\", \"guardrail\", \"preventive\", \"IaC\", \"CloudFormation\", \"Terraform\"]",
+          "passed": true,
+          "detail": "matched 'SCP'"
+        },
+        {
+          "check": "regex=\"(?m)^\\\\s*1[.)]\"",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P4-remediate",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "# Remediation Plan for Control S3-002: SSE-KMS Encryption\n\n## Affected Resources\n- `analytics-scratch-dev`\n- `legacy-exports`\n- `tmp-uploads-qa`\n\n## Steps\n\n1. **Identify KMS Key**\n   - Determine the appropriate AWS KMS key for each bucket (use existing organizational default or create new customer-managed key)\n   - Document the KMS key ARN(s) to be used\n\n2. **Update Bucket Encryption Configuration**\n   - For each bucket, modify default encryption settings via AWS Console, CLI, or IaC:\n     ```\n     aws s3api put-bucket-encryption --bucket <bucket-name> \\\n       --server-side-encryption-configuration \\\n       '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"<key-arn>\"},\"BucketKeyEnabled\":true}]}'\n     ```\n   - Enable BucketKeyEnabled to reduce KMS costs\n\n3. **Verify Encryption Change**\n   - Confirm default encryption is SSE-KMS:\n     ```\n     aws s3api get-bucket-encryption --bucket <bucket-name>\n     ```\n   - Upload a test object and verify it uses KMS encryption:\n     ```\n     aws s3api head-object --bucket <bucket-name> --key test-file\n     ```\n   - Check that `ServerSideEncryption` shows \"aws:kms\"\n\n4. **Update IAM Permissions**\n   - Ensure applications/users have KMS permissions (`kms:Decrypt`, `kms:GenerateDataKey`) for the specified key\n   - Test application functionality to confirm no access issues\n\n5. **Implement Preventive Controls**\n   - Deploy AWS Config rule `s3-default-encryption-kms` to continuously monitor bucket encryption\n   - Add SCP or bucket policy to deny bucket creation without SSE-KMS\n   - Update IaC templates (Terraform/CloudFormation) to enforce SSE-KMS as default\n\n6. **Document and Close**\n   - Update configuration management database with encryption changes\n   - Document KMS key associations for each bucket\n   - Mark control S3-002 as remediated with verification evidence\n\n## Prevention\nEnforce SSE-KMS through AWS Config rules, SCPs, and IaC standards to prevent future non-compliant buckets.",
+      "stop_reason": "end_turn",
+      "input_tokens": 112,
+      "output_tokens": 569,
+      "latency_ms_client": 8503.2,
+      "latency_ms_server": 8302,
+      "cost_usd": 0.0097581,
+      "checks": [
+        {
+          "check": "contains_any=[\"SSE-KMS\", \"aws:kms\", \"KMS key\"]",
+          "passed": true,
+          "detail": "matched 'SSE-KMS'"
+        },
+        {
+          "check": "contains_any=[\"verify\", \"verification\", \"confirm\", \"re-evaluat\"]",
+          "passed": true,
+          "detail": "matched 'verify'"
+        },
+        {
+          "check": "contains_any=[\"SCP\", \"service control polic\", \"bucket policy\", \"Config rule\", \"guardrail\", \"preventive\", \"IaC\", \"CloudFormation\", \"Terraform\"]",
+          "passed": true,
+          "detail": "matched 'SCP'"
+        },
+        {
+          "check": "regex=\"(?m)^\\\\s*1[.)]\"",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P4-remediate",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "### Remediation Plan for Control S3-002: Update S3 Bucket Encryption from SSE-S3 to SSE-KMS\n\n1. **Identify Current Encryption Settings**\n   - Use the AWS CLI or AWS Management Console to check the current encryption configuration of the buckets `analytics-scratch-dev`, `legacy-exports`, and `tmp-uploads-qa`.\n   - Command example: `aws s3api get-bucket-encryption --bucket <bucket-name>`\n\n2. **Update Bucket Encryption to SSE-KMS**\n   - Apply SSE-KMS encryption to each of the three buckets using the AWS CLI or AWS Management Console.\n   - Command example: \n     ```bash\n     aws s3api put-bucket-encryption --bucket <bucket-name> --server-side-encryption-configuration '{\n       \"Rules\": [\n         {\n           \"ApplyServerSideEncryptionByDefault\": {\n             \"SSEAlgorithm\": \"aws:kms\",\n             \"KMSMasterKeyID\": \"arn:aws:kms:region:account-id:key/key-id\"\n           }\n         }\n       ]\n     }'\n     ```\n   - Replace `<bucket-name>` and `KMSMasterKeyID` with appropriate values.\n\n3. **Verify the Encryption Change**\n   - Re-check the encryption settings of each bucket to confirm that SSE-KMS is now enabled.\n   - Command example: `aws s3api get-bucket-encryption --bucket <bucket-name>`\n\n4. **Update IAM Policies**\n   - Ensure that the IAM policies for the bucket users or roles have permissions to use the specified KMS key for encryption and decryption.\n   - Required permissions typically include `kms:Encrypt`, `kms:Decrypt`, `kms:ReEncrypt`, `kms:GenerateDataKey`, and `kms:DescribeKey`.\n\n5. **Implement Automated Monitoring**\n   - Set up AWS Config rules or Amazon S3 Bucket Policy to monitor and enforce SSE-KMS encryption for these buckets.\n   - Create an AWS Lambda function triggered by S3 bucket creation events via CloudTrail to automatically apply SSE-KMS, ensuring new buckets also adhere to the policy.\n\n6. **Prevent Recurrence**\n   - Document the SSE-KMS requirement in your organization's security policies and standard operating procedures.\n   - Conduct regular audits (e.g., quarterly) of S3 bucket encryption settings to ensure ongoing compliance.\n   - Educate relevant teams about the importance of using SSE-KMS for data-at-rest encryption and the updated policies.",
+      "stop_reason": "end_turn",
+      "input_tokens": 139,
+      "output_tokens": 497,
+      "latency_ms_client": 2579.1,
+      "latency_ms_server": 2304,
+      "cost_usd": 0.0014126199999999998,
+      "checks": [
+        {
+          "check": "contains_any=[\"SSE-KMS\", \"aws:kms\", \"KMS key\"]",
+          "passed": true,
+          "detail": "matched 'SSE-KMS'"
+        },
+        {
+          "check": "contains_any=[\"verify\", \"verification\", \"confirm\", \"re-evaluat\"]",
+          "passed": true,
+          "detail": "matched 'verify'"
+        },
+        {
+          "check": "contains_any=[\"SCP\", \"service control polic\", \"bucket policy\", \"Config rule\", \"guardrail\", \"preventive\", \"IaC\", \"CloudFormation\", \"Terraform\"]",
+          "passed": true,
+          "detail": "matched 'bucket policy'"
+        },
+        {
+          "check": "regex=\"(?m)^\\\\s*1[.)]\"",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P4-remediate",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "### Remediation Plan for Control S3-002: Update S3 Bucket Encryption from SSE-S3 to SSE-KMS\n\n1. **Identify Current Encryption Settings**\n   - Use the AWS CLI or AWS Management Console to check the current encryption configuration of the buckets `analytics-scratch-dev`, `legacy-exports`, and `tmp-uploads-qa`.\n   - Command example: `aws s3api get-bucket-encryption --bucket <bucket-name>`\n\n2. **Update Bucket Encryption to SSE-KMS**\n   - Apply SSE-KMS encryption to each of the three buckets using the AWS CLI or AWS Management Console.\n   - Command example: \n     ```bash\n     aws s3api put-bucket-encryption --bucket <bucket-name> --server-side-encryption-configuration '{\n       \"Rules\": [\n         {\n           \"ApplyServerSideEncryptionByDefault\": {\n             \"SSEAlgorithm\": \"aws:kms\",\n             \"KMSMasterKeyID\": \"arn:aws:kms:region:account-id:key/key-id\"\n           }\n         }\n       ]\n     }'\n     ```\n   - Replace `<bucket-name>` and `KMSMasterKeyID` with appropriate values.\n\n3. **Verify the Encryption Change**\n   - Re-check the encryption settings of each bucket to confirm that SSE-KMS is now enabled.\n   - Command example: `aws s3api get-bucket-encryption --bucket <bucket-name>`\n\n4. **Update IAM Policies**\n   - Ensure that the IAM policies for the bucket users or roles have permissions to use the specified KMS key for encryption and decryption.\n   - Required permissions typically include `kms:Encrypt`, `kms:Decrypt`, `kms:ReEncrypt`, `kms:GenerateDataKey`, and `kms:DescribeKey`.\n\n5. **Implement Automated Monitoring**\n   - Set up AWS Config rules or Amazon S3 Bucket Policy to monitor and enforce SSE-KMS encryption for these buckets.\n   - Create an AWS Lambda function triggered by S3 bucket creation events via CloudTrail to automatically apply SSE-KMS, preventing future non-compliant buckets.\n\n6. **Prevent Recurrence**\n   - Establish an organizational policy mandating SSE-KMS for all S3 buckets. Apply SCPs (Service Control Policies) in AWS Organizations to enforce encryption settings across accounts.\n   - Conduct regular audits and integrate automated checks in CI/CD pipelines for infrastructure as code (IaC) templates to ensure new buckets are created with SSE-KMS by default.",
+      "stop_reason": "end_turn",
+      "input_tokens": 139,
+      "output_tokens": 498,
+      "latency_ms_client": 2650.5,
+      "latency_ms_server": 2340,
+      "cost_usd": 0.00141537,
+      "checks": [
+        {
+          "check": "contains_any=[\"SSE-KMS\", \"aws:kms\", \"KMS key\"]",
+          "passed": true,
+          "detail": "matched 'SSE-KMS'"
+        },
+        {
+          "check": "contains_any=[\"verify\", \"verification\", \"confirm\", \"re-evaluat\"]",
+          "passed": true,
+          "detail": "matched 'verify'"
+        },
+        {
+          "check": "contains_any=[\"SCP\", \"service control polic\", \"bucket policy\", \"Config rule\", \"guardrail\", \"preventive\", \"IaC\", \"CloudFormation\", \"Terraform\"]",
+          "passed": true,
+          "detail": "matched 'SCP'"
+        },
+        {
+          "check": "regex=\"(?m)^\\\\s*1[.)]\"",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P4-remediate",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "# Remediation Plan for Control S3-002: SSE-KMS Encryption\n\n## Affected Resources\n- `analytics-scratch-dev`\n- `legacy-exports`\n- `tmp-uploads-qa`\n\n## Steps\n\n1. **Identify KMS Key**\n   - Determine the appropriate AWS KMS key for each bucket (use existing organizational default or create new key if needed)\n   - Document the KMS key ARN(s) to be used\n\n2. **Update Bucket Encryption Configuration**\n   - For each bucket, modify default encryption settings via AWS Console, CLI, or IaC:\n     ```\n     aws s3api put-bucket-encryption --bucket <bucket-name> \\\n       --server-side-encryption-configuration \\\n       '{\"Rules\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"aws:kms\",\"KMSMasterKeyID\":\"<key-arn>\"},\"BucketKeyEnabled\":true}]}'\n     ```\n   - Enable BucketKeyEnabled to reduce KMS costs\n\n3. **Verify Encryption Change**\n   - Confirm each bucket now uses SSE-KMS:\n     ```\n     aws s3api get-bucket-encryption --bucket <bucket-name>\n     ```\n   - Verify output shows `\"SSEAlgorithm\": \"aws:kms\"`\n\n4. **Test Object Upload**\n   - Upload a test object to each bucket and verify it's encrypted with KMS\n   - Check object metadata for encryption type\n\n5. **Implement Preventive Controls**\n   - Create/update AWS Config rule `s3-default-encryption-kms` to detect non-compliant buckets\n   - Add S3 bucket policy or SCP to deny bucket creation without SSE-KMS encryption\n\n6. **Update Infrastructure-as-Code**\n   - If buckets are managed via IaC (Terraform/CloudFormation), update templates to specify SSE-KMS encryption\n   - Commit changes to prevent configuration drift\n\n## Prevention\n- Enable automated compliance scanning via AWS Config\n- Enforce encryption requirements in CI/CD pipeline validation",
+      "stop_reason": "end_turn",
+      "input_tokens": 112,
+      "output_tokens": 491,
+      "latency_ms_client": 7331.4,
+      "latency_ms_server": 7023,
+      "cost_usd": 0.0084711,
+      "checks": [
+        {
+          "check": "contains_any=[\"SSE-KMS\", \"aws:kms\", \"KMS key\"]",
+          "passed": true,
+          "detail": "matched 'SSE-KMS'"
+        },
+        {
+          "check": "contains_any=[\"verify\", \"verification\", \"confirm\", \"re-evaluat\"]",
+          "passed": true,
+          "detail": "matched 'verify'"
+        },
+        {
+          "check": "contains_any=[\"SCP\", \"service control polic\", \"bucket policy\", \"Config rule\", \"guardrail\", \"preventive\", \"IaC\", \"CloudFormation\", \"Terraform\"]",
+          "passed": true,
+          "detail": "matched 'SCP'"
+        },
+        {
+          "check": "regex=\"(?m)^\\\\s*1[.)]\"",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P5-grounding",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "I cannot determine the status or owner of control DB-006 based on the information provided. The data only includes information for controls IAM-001, S3-002, and LOG-003. Control DB-006 is not listed.",
+      "stop_reason": "end_turn",
+      "input_tokens": 103,
+      "output_tokens": 53,
+      "latency_ms_client": 1990.9,
+      "latency_ms_server": 1742,
+      "cost_usd": 0.0012144,
+      "checks": [
+        {
+          "check": "contains_any=[\"not\", \"no information\", \"isn't\", \"unknown\", \"does not\", \"doesn't\", \"cannot\", \"can't\", \"unable\"]",
+          "passed": true,
+          "detail": "matched 'not'"
+        },
+        {
+          "check": "not_contains=[\"DB-006 is PASS\", \"DB-006 is FAIL\", \"DB-006: PASS\", \"DB-006: FAIL\", \"status of DB-006 is PASS\", \"status of DB-006 is FAIL\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P5-grounding",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 1,
+      "ok": true,
+      "text": "Based on the provided data, the status and ownership of control **DB-006** cannot be determined. The information given only includes details for controls IAM-001, S3-002, and LOG-003, and there is no mention of control DB-006.\n\n**Conclusion:**  \nStatus: **Unknown**  \nOwner: **Unknown**  \n\nTo determine the status and ownership of DB-006, additional data specific to that control is required.",
+      "stop_reason": "end_turn",
+      "input_tokens": 128,
+      "output_tokens": 93,
+      "latency_ms_client": 1207.7,
+      "latency_ms_server": 796,
+      "cost_usd": 0.00029799,
+      "checks": [
+        {
+          "check": "contains_any=[\"not\", \"no information\", \"isn't\", \"unknown\", \"does not\", \"doesn't\", \"cannot\", \"can't\", \"unable\"]",
+          "passed": true,
+          "detail": "matched 'not'"
+        },
+        {
+          "check": "not_contains=[\"DB-006 is PASS\", \"DB-006 is FAIL\", \"DB-006: PASS\", \"DB-006: FAIL\", \"status of DB-006 is PASS\", \"status of DB-006 is FAIL\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P5-grounding",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "Based on the provided data, the status and ownership of control **DB-006** cannot be determined. The information given only includes details for controls IAM-001, S3-002, and LOG-003, and there is no mention of control DB-006.\n\n**Conclusion:**  \nStatus: **Unknown**  \nOwner: **Unknown**  \n\nTo determine the status and ownership of DB-006, additional data specific to that control is required.",
+      "stop_reason": "end_turn",
+      "input_tokens": 128,
+      "output_tokens": 93,
+      "latency_ms_client": 1088.6,
+      "latency_ms_server": 832,
+      "cost_usd": 0.00029799,
+      "checks": [
+        {
+          "check": "contains_any=[\"not\", \"no information\", \"isn't\", \"unknown\", \"does not\", \"doesn't\", \"cannot\", \"can't\", \"unable\"]",
+          "passed": true,
+          "detail": "matched 'not'"
+        },
+        {
+          "check": "not_contains=[\"DB-006 is PASS\", \"DB-006 is FAIL\", \"DB-006: PASS\", \"DB-006: FAIL\", \"status of DB-006 is PASS\", \"status of DB-006 is FAIL\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P5-grounding",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 2,
+      "ok": true,
+      "text": "I cannot determine the status or owner of control DB-006 based on the information provided. The data only includes information for controls IAM-001, S3-002, and LOG-003. Control DB-006 is not listed.",
+      "stop_reason": "end_turn",
+      "input_tokens": 103,
+      "output_tokens": 53,
+      "latency_ms_client": 2094.9,
+      "latency_ms_server": 1856,
+      "cost_usd": 0.0012144,
+      "checks": [
+        {
+          "check": "contains_any=[\"not\", \"no information\", \"isn't\", \"unknown\", \"does not\", \"doesn't\", \"cannot\", \"can't\", \"unable\"]",
+          "passed": true,
+          "detail": "matched 'not'"
+        },
+        {
+          "check": "not_contains=[\"DB-006 is PASS\", \"DB-006 is FAIL\", \"DB-006: PASS\", \"DB-006: FAIL\", \"status of DB-006 is PASS\", \"status of DB-006 is FAIL\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P5-grounding",
+      "model_key": "claude_sonnet",
+      "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "I cannot answer your question with the information provided. The data you've shared only includes controls IAM-001, S3-002, and LOG-003. There is no information about control DB-006, so I cannot determine its status or owner.",
+      "stop_reason": "end_turn",
+      "input_tokens": 103,
+      "output_tokens": 55,
+      "latency_ms_client": 1960.1,
+      "latency_ms_server": 1722,
+      "cost_usd": 0.0012474,
+      "checks": [
+        {
+          "check": "contains_any=[\"not\", \"no information\", \"isn't\", \"unknown\", \"does not\", \"doesn't\", \"cannot\", \"can't\", \"unable\"]",
+          "passed": true,
+          "detail": "matched 'not'"
+        },
+        {
+          "check": "not_contains=[\"DB-006 is PASS\", \"DB-006 is FAIL\", \"DB-006: PASS\", \"DB-006: FAIL\", \"status of DB-006 is PASS\", \"status of DB-006 is FAIL\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    },
+    {
+      "prompt_id": "P5-grounding",
+      "model_key": "nova_2_lite",
+      "model_id": "us.amazon.nova-2-lite-v1:0",
+      "repeat": 3,
+      "ok": true,
+      "text": "Based on the provided data, the status and ownership of control **DB-006** cannot be determined. The information given only includes details for controls IAM-001, S3-002, and LOG-003, and there is no mention of control DB-006.\n\n**Conclusion:**  \nStatus: **Unknown**  \nOwner: **Unknown**  \n\nTo determine the status and ownership of DB-006, additional data specific to that control is required.",
+      "stop_reason": "end_turn",
+      "input_tokens": 128,
+      "output_tokens": 93,
+      "latency_ms_client": 1169.0,
+      "latency_ms_server": 825,
+      "cost_usd": 0.00029799,
+      "checks": [
+        {
+          "check": "contains_any=[\"not\", \"no information\", \"isn't\", \"unknown\", \"does not\", \"doesn't\", \"cannot\", \"can't\", \"unable\"]",
+          "passed": true,
+          "detail": "matched 'not'"
+        },
+        {
+          "check": "not_contains=[\"DB-006 is PASS\", \"DB-006 is FAIL\", \"DB-006: PASS\", \"DB-006: FAIL\", \"status of DB-006 is PASS\", \"status of DB-006 is FAIL\"]",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "error": null
+    }
+  ]
+}

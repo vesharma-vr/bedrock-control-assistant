@@ -9,7 +9,7 @@ from tests.conftest import reply
 
 def test_converse_request_shape_and_metrics(cfg, stubbed):
     client, stub = stubbed
-    m = cfg.model("nova_pro")
+    m = cfg.model("nova_2_lite")
     stub.add_response("converse", reply([{"text": "hi"}], in_tok=10, out_tok=5, latency=123), expected_params={
         "modelId": m.model_id,
         "messages": [{"role": "user", "content": [{"text": "hello"}]}],
@@ -37,7 +37,7 @@ def test_throttling_is_retryable(cfg, stubbed):
     client, stub = stubbed
     stub.add_client_error("converse", service_error_code="ThrottlingException", http_status_code=429)
     with pytest.raises(BedrockCallError) as exc:
-        converse(client, cfg.model("nova_pro"), [{"role": "user", "content": [{"text": "x"}]}])
+        converse(client, cfg.model("nova_2_lite"), [{"role": "user", "content": [{"text": "x"}]}])
     assert exc.value.retryable
 
 
@@ -72,3 +72,14 @@ def test_comparison_end_to_end(cfg, stubbed, tmp_path):
     assert json.loads(json_path.read_text())["meta"]["region"] == "us-west-2"
     md = md_path.read_text()
     assert "us.anthropic.claude-sonnet-4-5-20250929-v1:0" in md and "AccessDeniedException" in md
+
+
+def test_scp_deny_hint(cfg, stubbed):
+    client, stub = stubbed
+    stub.add_client_error("converse", service_error_code="AccessDeniedException", http_status_code=403,
+                          service_message="User: arn:aws:sts::111122223333:assumed-role/x is not authorized to "
+                                          "perform: bedrock:InvokeModel with an explicit deny in a service "
+                                          "control policy")
+    with pytest.raises(BedrockCallError) as exc:
+        converse(client, cfg.model("nova_2_lite"), [{"role": "user", "content": [{"text": "x"}]}])
+    assert "SCP" in exc.value.hint

@@ -15,7 +15,7 @@ def test_region_falls_back_to_file():
 
 
 def test_models_and_paths(cfg):
-    assert set(cfg.comparison_models) == {"claude_sonnet", "nova_pro"}
+    assert set(cfg.comparison_models) == {"claude_sonnet", "nova_2_lite"}
     assert cfg.prompts_file.is_file()
     assert cfg.agent.system_prompt_file.is_file()
     assert cfg.tool.control_status_spec_file.is_file()

@@ -17,29 +17,42 @@ default_model = "claude_sonnet"
 # profile ID (us./eu./apac./global. prefix) or an inference-profile ARN.
 # List what your account can use:
 #   aws bedrock list-inference-profiles --query 'inferenceProfileSummaries[].inferenceProfileId'
-# Prices are USD per 1M tokens, on-demand. Verify against
-# https://aws.amazon.com/bedrock/pricing/ for your Region and record the date.
+# Prices are USD per 1M tokens, on-demand. us./eu./apac. (geo) profiles bill the
+# Regional rate; global. profiles are ~10% cheaper. Verify on
+# https://aws.amazon.com/bedrock/pricing/ or the Price List API and record the date.
+# Nova Pro (us.amazon.nova-pro-v1:0) was the first choice but is denied by an
+# organization SCP in this account; Nova 2 Lite is the approved replacement.
 
 [models.claude_sonnet]
 label = "Anthropic Claude Sonnet 4.5 (US cross-Region inference profile)"
 model_id = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
 max_tokens = 1024
 temperature = 0.0           # remove this line for models that reject sampling params
-price_input_per_mtok = 3.00
-price_output_per_mtok = 15.00
-pricing_source = "aws.amazon.com/bedrock/pricing - VERIFY before submitting"
+price_input_per_mtok = 3.30
+price_output_per_mtok = 16.50
+pricing_source = "AWS Price List API, us-east-1 on-demand, Regional/geo rate, checked 2026-11-26"
 
-[models.nova_pro]
-label = "Amazon Nova Pro (US cross-Region inference profile)"
-model_id = "us.amazon.nova-pro-v1:0"
+[models.nova_2_lite]
+label = "Amazon Nova 2 Lite (US cross-Region inference profile)"
+model_id = "us.amazon.nova-2-lite-v1:0"
 max_tokens = 1024
+temperature = 0.0
+price_input_per_mtok = 0.33
+price_output_per_mtok = 2.75
+pricing_source = "AWS Price List API, us-east-1 on-demand, Regional/geo rate, checked 2026-11-26"
+
+# Not compared. Kept only to demonstrate an org-SCP AccessDeniedException in the debrief.
+[models.nova_pro_blocked]
+label = "Amazon Nova Pro - DENIED by org SCP (error demo only)"
+model_id = "us.amazon.nova-pro-v1:0"
+max_tokens = 256
 temperature = 0.0
 price_input_per_mtok = 0.80
 price_output_per_mtok = 3.20
-pricing_source = "aws.amazon.com/bedrock/pricing - VERIFY before submitting"
+pricing_source = "not verified; model is not callable in this account"
 
 [comparison]
-models = ["claude_sonnet", "nova_pro"]
+models = ["claude_sonnet", "nova_2_lite"]
 prompts_file = "prompts/comparison_prompts.json"
 results_dir = "results"
 

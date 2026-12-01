@@ -24,6 +24,7 @@ It does three things:
 | [tests/](tests/) | Offline tests (botocore Stubber validates real Converse request/response shapes) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Initial architecture; fixed workflow vs retrieval assistant vs agent |
 | [docs/MODEL_COMPARISON.md](docs/MODEL_COMPARISON.md) | Comparison method, results and the default-model decision |
+| [docs/RUNBOOK.md](docs/RUNBOOK.md) | **Start here:** step-by-step execution, from sign-in to submission |
 | [docs/DEBRIEF.md](docs/DEBRIEF.md) | Ten-minute review run sheet (M1-D01) |
 | [LEARNING_LOG.md](LEARNING_LOG.md), [BACKLOG.md](BACKLOG.md), [ATTRIBUTION.md](ATTRIBUTION.md) | Learning log, backlog, attribution log |
 

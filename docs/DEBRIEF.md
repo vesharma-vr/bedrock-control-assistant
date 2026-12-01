@@ -29,6 +29,7 @@ Key sentence: *"The model chose the tool and wrote the arguments. Our code decid
 
 ## One error: choose one
 
+- **Org SCP deny (real, recommended):** `uv run control-assistant ask hi --model nova_pro_blocked`. Expected: `AccessDeniedException` with an explicit SCP deny; the hint explains that no in-account IAM change can override it.
 - **Bedrock API error:** set `model_id` of one model in `config.toml` to the bare foundation-model ID without the `us.` prefix (e.g. `anthropic.claude-sonnet-4-5-20250929-v1:0`) and run `ask --model claude_sonnet`. Expected: `ValidationException` about on-demand throughput, plus the hint to use an inference profile. Or use a nonexistent ID to get the "invalid model identifier" message.
 - **Tool argument error (no AWS needed):** `uv run control-assistant tool '{"control_id": "s3-002", "force": true}'` lists every problem, and the tool does not run.
 - **Tool timeout:** set `[tool] simulated_delay_seconds = 3` (greater than `tool_timeout_seconds = 2`) and run the agent. Expected: `outcome: timeout`, a `TOOL_TIMEOUT` error result, and the model telling the user the status is unavailable.

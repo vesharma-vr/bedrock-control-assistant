@@ -16,24 +16,28 @@
 | P5-grounding | Status of a control not in the context | Hallucination resistance | Says it is unknown; does not invent a status |
 
 - **Latency:** client wall-clock around `converse()`, which includes network time and SDK retries, plus server `metrics.latencyMs`. With `--repeats 3` the median is reported. Model order alternates per prompt so neither model always runs first.
-- **Cost:** `input_tokens × $in/1M + output_tokens × $out/1M`, using the prices in `config.toml` (on-demand list prices, verified on: `____`). These are estimates, not billing data.
+- **Cost:** `input_tokens × $in/1M + output_tokens × $out/1M`, using the prices in `config.toml` (on-demand Regional rates for `us.` profiles from the AWS Price List API, checked 2026-11-26). These are estimates, not billing data.
 - **Quality:** automatic checks catch gross failures only. A person reads every output and gives a 1–5 score in the report's *Manual quality* column.
 
 ## Exact models and settings
 
 | Key | Exact model ID / inference profile | Region | maxTokens | temperature | $/1M in | $/1M out |
 |---|---|---|---|---|---|---|
-| claude_sonnet | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | ____ | 1024 | 0.0 | 3.00 (verify) | 15.00 (verify) |
-| nova_pro | `us.amazon.nova-pro-v1:0` | ____ | 1024 | 0.0 | 0.80 (verify) | 3.20 (verify) |
+| claude_sonnet | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | us-east-1 | 1024 | 0.0 | 3.30 | 16.50 |
+| nova_2_lite | `us.amazon.nova-2-lite-v1:0` | us-east-1 | 1024 | 0.0 | 0.33 | 2.75 |
 
-Replace these with your organization's approved models if they differ. The harness reads them from config.
+**Model selection under the org SCP.** The first choice for the second model, Amazon Nova Pro, is denied by an organization service control policy in this account (explicit deny, which overrides the AdministratorAccess role). A probe of every inference profile and on-demand text model in us-east-1 on 2026-11-26 found these callable: Claude Sonnet 4.5 / 4.6 / 5, Claude Haiku 4.5 / 5.5, Nova Lite, Nova Micro, Nova 2 Lite (all `us.` profiles), plus Ministral 3 3B. Nova 2 Lite replaces Nova Pro because:
+
+- it keeps the comparison cross-provider (Anthropic vs Amazon) at a very different price point;
+- it is the newest Nova generation allowed;
+- in a pre-check it completed a two-control parallel tool call cleanly, whereas Nova Lite leaked `<thinking>` tags into its answer text.
 
 ## Results (paste from `results/comparison-*.md`)
 
 | Model | Auto checks | Mean manual quality | Input tok | Output tok | Median latency ms | Est. cost / call |
 |---|---|---|---|---|---|---|
 | claude_sonnet | | | | | | |
-| nova_pro | | | | | | |
+| nova_2_lite | | | | | | |
 
 Notable output differences (one line per prompt):
 

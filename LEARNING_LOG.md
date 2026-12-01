@@ -2,6 +2,14 @@
 
 Newest first. One entry per learning: what happened, why, and what changes as a result.
 
+## 2026-11-26: Org SCP blocks most models
+
+- **What happened:** `converse` on `us.amazon.nova-pro-v1:0` returned `AccessDeniedException ... with an explicit deny in a service control policy`, even with the AdministratorAccess SSO role.
+- **Why:** access to a Bedrock model passes three layers: model access in the account, IAM on the role, and Organizations SCPs. An explicit SCP deny beats any IAM allow, and it can't be fixed from inside the account.
+- **What I did:** probed every inference profile and on-demand text model in us-east-1 with a 5-token request. Only 7 `us.` profiles were allowed (Claude Sonnet 4.5/4.6/5, Haiku 4.5/5.5, Nova Lite/Micro/2 Lite). Every `global.` profile was denied. Picked Nova 2 Lite as the replacement after a tool-call pre-check.
+- **Pricing surprise:** the Price List API shows `us.` (geo) profiles bill the Regional rate, about 10% above `global.` (Sonnet 4.5: $3.30/$16.50 vs $3.00/$15.00 per 1M tokens). The first config used the global price by mistake; corrected.
+- **Model behaviour seen in pre-checks:** Nova Lite printed `<thinking>...</thinking>` in its final answer, and Nova 2 Lite ignored "in one sentence" on a simple `ask`. That's the kind of difference the five-prompt comparison should quantify.
+
 ## 2026-11-25: Initial build
 
 - **Converse gives one shape for every model.** A single `toolSpec` / `toolUse` / `toolResult` format and uniform `usage` / `metrics` made a like-for-like two-model harness possible without provider-specific code.

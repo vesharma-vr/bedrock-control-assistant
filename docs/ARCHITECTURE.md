@@ -31,7 +31,7 @@ flowchart LR
 
 ```json
 {
-  "modelId": "us.amazon.nova-pro-v1:0",
+  "modelId": "us.amazon.nova-2-lite-v1:0",
   "system": [{"text": "You are a control-status assistant..."}],
   "messages": [{"role": "user", "content": [{"text": "What is the status of S3-002?"}]}],
   "inferenceConfig": {"maxTokens": 1024, "temperature": 0.0},
